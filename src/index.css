@@ -207,8 +207,8 @@ ol {
 }
 
 .btn-primary {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--accent);
+  color: #fbf7f1;
 }
 
 .btn-primary:hover,
@@ -218,24 +218,26 @@ ol {
 
 .btn-ghost {
   border-color: var(--line);
-  background: transparent;
+  background: #fbf8f3;
 }
 
 .btn-ghost:hover,
 .btn-ghost:focus-visible {
-  border-color: var(--ink);
+  border-color: var(--accent);
+  color: var(--accent-deep);
 }
 
 .hero-panel {
-  background: var(--ink);
-  color: var(--paper);
+  background: #fbf8f3;
+  color: var(--ink);
+  border: 1px solid var(--line);
   border-radius: 28px;
   padding: 28px;
   box-shadow: var(--shadow);
 }
 
 .hero-panel .panel-kicker {
-  color: #d7b2a4;
+  color: var(--accent);
 }
 
 .panel-title {
@@ -243,6 +245,7 @@ ol {
   font-family: Fraunces, Georgia, serif;
   font-size: clamp(1.5rem, 3vw, 2rem);
   line-height: 1.15;
+  color: var(--ink);
 }
 
 .panel-list {
@@ -255,8 +258,8 @@ ol {
 
 .panel-list li {
   padding-top: 10px;
-  border-top: 1px solid rgba(243, 238, 230, 0.16);
-  color: #e7dfd4;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
 }
 
 .section {
@@ -329,16 +332,20 @@ ol {
 
 .work-card-lead {
   margin-top: 32px;
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
+  background: #fbf8f3;
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: var(--shadow);
 }
 
 .work-card-lead h3,
-.work-card-lead h4,
+.work-card-lead h4 {
+  color: var(--ink);
+}
+
 .work-card-lead p,
 .work-card-lead li {
-  color: #efe8de;
+  color: var(--ink-soft);
 }
 
 .gecho-builds {
@@ -348,10 +355,10 @@ ol {
 }
 
 .gecho-build {
-  border: 1px solid rgba(243, 238, 230, 0.14);
+  border: 1px solid var(--line);
   border-radius: 18px;
   padding: 16px 16px 14px;
-  background: rgba(243, 238, 230, 0.04);
+  background: #fffdf9;
 }
 
 .gecho-build h4 {
@@ -360,19 +367,20 @@ ol {
   font-size: 1.15rem;
   letter-spacing: -0.02em;
   margin: 0 0 8px;
+  color: var(--ink);
 }
 
 .gecho-build p {
-  color: #ddd4c8 !important;
+  color: var(--ink-soft) !important;
   font-size: 0.98rem;
 }
 
 .work-card-lead .link-row a {
-  color: #f0c2b0;
+  color: var(--accent-deep);
 }
 
 .work-card-lead .work-kind {
-  color: #d7b2a4;
+  color: var(--accent);
 }
 
 .work-meta {
@@ -395,8 +403,8 @@ ol {
 }
 
 .work-card-lead .pill {
-  background: rgba(243, 238, 230, 0.12);
-  color: #f3eee6;
+  background: rgba(143, 70, 48, 0.1);
+  color: var(--accent-deep);
 }
 
 .detail-list {

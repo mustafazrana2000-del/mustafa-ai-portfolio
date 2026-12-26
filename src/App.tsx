@@ -148,7 +148,7 @@ export default function App() {
                 <span className="pill">In Building Phase</span>
                 <span className="work-kind">Co-founded company</span>
               </div>
-              <h3>Gecho — Co-Founder & AI Build Lead (In Building Phase)</h3>
+              <h3>Gecho — Co-Founder & AI Build Lead</h3>
               <p>
                 Directed the end-to-end AI-powered build stack for an early-stage
                 company I co-founded. The work below is still in the building phase.

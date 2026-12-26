@@ -329,7 +329,7 @@ figure {
 .preview-scenes,
 .preview-office,
 .preview-dental,
-.preview-patisserie {
+.preview-mushaf {
   display: block;
   width: 100%;
   height: 100%;
@@ -351,12 +351,12 @@ figure {
   object-position: center center;
 }
 
-.preview-patisserie {
-  object-position: center 28%;
+.preview-mushaf {
+  object-position: center top;
 }
 
 .hero-layer-back {
-  width: 56%;
+  width: 48%;
   aspect-ratio: 16 / 10;
   right: 0;
   top: 0;
@@ -373,13 +373,26 @@ figure {
   --rot: -6deg;
 }
 
+.hero-layer-phone {
+  width: 32%;
+  aspect-ratio: auto;
+  left: 0;
+  bottom: 6px;
+  z-index: 4;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  --rot: -7deg;
+}
+
 .hero-layer-front {
   position: relative;
-  width: 68%;
+  width: 62%;
   aspect-ratio: 16 / 10;
-  margin: 86px 18% 0 0;
+  margin: 78px 0 0 34%;
   z-index: 3;
-  --rot: -1.4deg;
+  --rot: 1.2deg;
 }
 
 .hero-showcase figcaption {
@@ -643,9 +656,77 @@ figure {
   object-position: center center;
 }
 
-.crossfade img.preview-patisserie,
-.browser-screen img.preview-patisserie {
-  object-position: center 24%;
+.phone {
+  width: min(100%, 292px);
+  margin-inline: auto;
+  padding: 10px;
+  border-radius: 38px;
+  background: #111111;
+  box-shadow: 0 24px 50px rgba(17, 17, 17, 0.16);
+}
+
+.phone-compact {
+  width: 100%;
+  padding: 7px;
+  border-radius: 28px;
+  box-shadow: 0 18px 36px rgba(17, 17, 17, 0.16);
+}
+
+.phone-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  aspect-ratio: 9 / 16;
+  background: #0d1524;
+}
+
+.phone-compact .phone-screen {
+  border-radius: 22px;
+}
+
+.phone-screen img,
+.phone-screen video,
+.phone-video,
+.phone-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.phone-video {
+  position: relative;
+}
+
+.phone-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: rgba(17, 17, 17, 0.28);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.phone-play:hover,
+.phone-play:focus-visible {
+  background: rgba(29, 78, 216, 0.42);
+}
+
+.mushaf-stage {
+  display: grid;
+  gap: 22px;
+  justify-items: center;
+}
+
+.mushaf-stage .stage-caption {
+  width: 100%;
+  margin-top: 0;
 }
 
 .crossfade {
@@ -704,19 +785,6 @@ figure {
 .meta-strip p {
   grid-column: 2;
   font-size: 0.98rem;
-}
-
-.showcase-split {
-  display: grid;
-  gap: 28px;
-}
-
-.split-copy .btn {
-  margin-top: 22px;
-}
-
-.split-media .browser-screen img {
-  transform: scale(1.06);
 }
 
 .system-list {
@@ -881,10 +949,15 @@ figure {
     padding-top: 22px;
   }
 
-  .showcase-split {
-    grid-template-columns: 1.15fr 0.85fr;
+  .mushaf-stage {
+    grid-template-columns: 292px 1fr;
     align-items: center;
-    gap: 48px;
+    gap: 42px;
+    justify-items: stretch;
+  }
+
+  .mushaf-stage .phone {
+    margin-inline: 0;
   }
 }
 
@@ -921,20 +994,31 @@ figure {
   }
 
   .hero {
-    padding: 22px 0 32px;
+    padding: 18px 0 24px;
   }
 
   .hero-grid {
-    gap: 22px;
+    gap: 16px;
   }
 
   .hero-stack {
-    min-height: 176px;
+    min-height: 228px;
+    padding-bottom: 8px;
+  }
+
+  .hero-layer-back {
+    width: 52%;
+  }
+
+  .hero-layer-phone {
+    width: 32%;
+    left: 0;
+    bottom: 0;
   }
 
   .hero-layer-front {
-    width: 72%;
-    margin: 28px 12% 0 0;
+    width: 66%;
+    margin: 36px 0 0 30%;
   }
 
   .hero-showcase figcaption {
@@ -972,8 +1056,7 @@ figure {
     scroll-behavior: auto !important;
   }
 
-  .hero-layer,
-  .parallax-media {
+  .hero-layer {
     transform: none !important;
   }
 }

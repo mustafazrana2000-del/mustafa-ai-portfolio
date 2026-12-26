@@ -91,22 +91,6 @@ export function startMotion(): () => void {
       })
     })
 
-    gsap.utils.toArray<HTMLElement>('.parallax-media').forEach((el) => {
-      gsap.fromTo(
-        el,
-        { yPercent: -5 },
-        {
-          yPercent: 5,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true,
-          },
-        },
-      )
-    })
   })
 
   const showcase = document.querySelector('.hero-showcase')

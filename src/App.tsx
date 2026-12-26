@@ -1,8 +1,9 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   DENTAL_DIRECTIONS,
   GECHO_TABS,
   LINKS,
+  MUSHAF_TABS,
   NAV,
   PREVIEWS,
 } from './content'
@@ -44,13 +45,50 @@ function BrowserFrame({
   )
 }
 
+function PhoneFrame({
+  children,
+  compact = false,
+}: {
+  children: ReactNode
+  compact?: boolean
+}) {
+  return (
+    <div className={compact ? 'phone phone-compact' : 'phone'}>
+      <div className="phone-screen">{children}</div>
+    </div>
+  )
+}
+
 export default function App() {
   const [gechoTab, setGechoTab] = useState(0)
   const [dentalDir, setDentalDir] = useState(0)
+  const [mushafTab, setMushafTab] = useState(0)
+  const [showcaseStarted, setShowcaseStarted] = useState(false)
+  const showcaseRef = useRef<HTMLVideoElement>(null)
   const activeGecho = GECHO_TABS[gechoTab]
   const activeDental = DENTAL_DIRECTIONS[dentalDir]
+  const activeMushaf = MUSHAF_TABS[mushafTab]
 
   useEffect(() => startMotion(), [])
+
+  function selectMushafTab(index: number) {
+    if (MUSHAF_TABS[index].id !== 'showcase') {
+      showcaseRef.current?.pause()
+      setShowcaseStarted(false)
+    }
+    setMushafTab(index)
+  }
+
+  async function playShowcase() {
+    const video = showcaseRef.current
+    if (!video) return
+    try {
+      await video.play()
+      setShowcaseStarted(true)
+    } catch {
+      setShowcaseStarted(true)
+    }
+  }
 
   return (
     <>
@@ -108,14 +146,16 @@ export default function App() {
                     height={900}
                   />
                 </div>
-                <div className="hero-layer hero-layer-mid" data-depth="18">
-                  <img
-                    className="preview-patisserie"
-                    src={PREVIEWS.patisserie}
-                    alt="Concept preview of a local patisserie website"
-                    width={1440}
-                    height={900}
-                  />
+                <div className="hero-layer hero-layer-mid hero-layer-phone" data-depth="18">
+                  <PhoneFrame compact>
+                    <img
+                      className="preview-mushaf"
+                      src={PREVIEWS.mushafSanctuary}
+                      alt="Illuminated Mushaf living sanctuary on iPhone"
+                      width={780}
+                      height={1387}
+                    />
+                  </PhoneFrame>
                 </div>
                 <div className="hero-layer hero-layer-front" data-depth="28">
                   <img
@@ -390,33 +430,115 @@ export default function App() {
               </div>
             </article>
 
-            <article className="showcase showcase-split" id="patisserie">
-              <div className="split-media reveal">
-                <BrowserFrame url="concept preview">
-                  <img
-                    className="parallax-media preview-patisserie"
-                    src={PREVIEWS.patisserie}
-                    alt="Local patisserie concept website, live preview"
-                    width={1440}
-                    height={900}
-                  />
-                </BrowserFrame>
-              </div>
-              <div className="split-copy reveal">
+            <article className="showcase" id="mushaf">
+              <div className="showcase-intro reveal">
                 <p className="work-index">03</p>
-                <div className="work-meta">
-                  <span className="pill">Concept Preview</span>
-                  <span className="work-kind">Spec build</span>
+                <div>
+                  <div className="work-meta">
+                    <span className="pill">Native iPhone App</span>
+                    <span className="work-kind">SwiftUI</span>
+                  </div>
+                  <h3>Illuminated Mushaf — Native iPhone App</h3>
+                  <p>
+                    Native SwiftUI Quran app with zero external packages, running live
+                    on iPhone. Time-of-day courtyard backdrops, animated gold and
+                    emerald calligraphy ink, a voice-reactive oil lamp, an interactive
+                    3-branch Quranic root tree, and a 3D page turn.
+                  </p>
                 </div>
-                <h3>Local Patisserie — Concept Preview</h3>
-                <p>
-                  Scroll-driven cake showcase concept built from a structured written
-                  AI build brief and a GitHub pull-request QA loop.
-                </p>
-                <ExternalLink className="btn btn-primary" href={LINKS.patisserie}>
-                  Open concept preview
-                </ExternalLink>
               </div>
+
+              <div className="stage reveal">
+                <div
+                  className="stage-tabs"
+                  role="tablist"
+                  aria-label="Illuminated Mushaf screens"
+                >
+                  {MUSHAF_TABS.map((tab, index) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      id={`mushaf-tab-${tab.id}`}
+                      aria-selected={mushafTab === index}
+                      aria-controls="mushaf-panel"
+                      className={mushafTab === index ? 'is-active' : undefined}
+                      onClick={() => selectMushafTab(index)}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div
+                  className="stage-panel mushaf-stage"
+                  id="mushaf-panel"
+                  role="tabpanel"
+                  aria-labelledby={`mushaf-tab-${activeMushaf.id}`}
+                >
+                  <PhoneFrame>
+                    {activeMushaf.id === 'showcase' ? (
+                      <div className="phone-video">
+                        <video
+                          ref={showcaseRef}
+                          src={PREVIEWS.mushafShowcase}
+                          poster={PREVIEWS.mushafSanctuary}
+                          playsInline
+                          preload="metadata"
+                          controls={showcaseStarted}
+                          onEnded={() => setShowcaseStarted(false)}
+                        />
+                        {showcaseStarted ? null : (
+                          <button
+                            type="button"
+                            className="phone-play"
+                            onClick={() => {
+                              void playShowcase()
+                            }}
+                          >
+                            Play 56s showcase
+                          </button>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="crossfade">
+                        {MUSHAF_TABS.filter((tab) => tab.id !== 'showcase').map((tab) => (
+                          <img
+                            key={tab.id}
+                            className={`${activeMushaf.id === tab.id ? 'is-active' : ''} preview-mushaf`}
+                            src={tab.image}
+                            alt={tab.alt}
+                            width={780}
+                            height={1387}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </PhoneFrame>
+
+                  <div className="stage-caption">
+                    <p>{activeMushaf.highlight}</p>
+                  </div>
+                </div>
+              </div>
+
+              <ul className="meta-strip reveal">
+                <li>
+                  <span>01</span>
+                  <strong>SwiftUI, zero packages</strong>
+                  <p>Native iPhone build with no external packages, running live on device.</p>
+                </li>
+                <li>
+                  <span>02</span>
+                  <strong>Living sanctuary</strong>
+                  <p>Courtyard backdrops that follow the local time of day.</p>
+                </li>
+                <li>
+                  <span>03</span>
+                  <strong>Ink, voice, and roots</strong>
+                  <p>Gold and emerald calligraphy, a voice-reactive lamp, a 3-branch root tree, and a 3D page turn.</p>
+                </li>
+              </ul>
             </article>
 
             <article className="showcase" id="systems">
@@ -438,19 +560,6 @@ export default function App() {
                 <li className="reveal">
                   <span>01</span>
                   <div>
-                    <p className="work-kind">Native app · iPhone</p>
-                    <h4>Illuminated Mushaf</h4>
-                    <p>
-                      Native SwiftUI Quran app with zero external packages running live
-                      on iPhone, featuring time-of-day courtyard backdrops, animated
-                      calligraphy ink, a voice-reactive oil lamp, an interactive Quranic
-                      root tree, and a 3D page turn.
-                    </p>
-                  </div>
-                </li>
-                <li className="reveal">
-                  <span>02</span>
-                  <div>
                     <p className="work-kind">Personal system · 7 routines</p>
                     <h4>Personal Multi-Bot AI System</h4>
                     <p>
@@ -461,7 +570,7 @@ export default function App() {
                   </div>
                 </li>
                 <li className="reveal">
-                  <span>03</span>
+                  <span>02</span>
                   <div>
                     <p className="work-kind">1:1 setup · Sales workspace</p>
                     <h4>AI Sales Workspace Blueprint</h4>
@@ -473,7 +582,7 @@ export default function App() {
                   </div>
                 </li>
                 <li className="reveal">
-                  <span>04</span>
+                  <span>03</span>
                   <div>
                     <p className="work-kind">Additional builds</p>
                     <h4>Further experiments</h4>

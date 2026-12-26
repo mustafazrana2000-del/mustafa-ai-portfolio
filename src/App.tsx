@@ -146,16 +146,14 @@ export default function App() {
                     height={900}
                   />
                 </div>
-                <div className="hero-layer hero-layer-mid hero-layer-phone" data-depth="18">
-                  <PhoneFrame compact>
-                    <img
-                      className="preview-mushaf"
-                      src={PREVIEWS.mushafSanctuary}
-                      alt="Illuminated Mushaf living sanctuary on iPhone"
-                      width={780}
-                      height={1387}
-                    />
-                  </PhoneFrame>
+                <div className="hero-layer hero-layer-mid" data-depth="18">
+                  <img
+                    className="preview-office"
+                    src={PREVIEWS.gechoOffice}
+                    alt="Live preview of the Gecho 3D agent office"
+                    width={1440}
+                    height={900}
+                  />
                 </div>
                 <div className="hero-layer hero-layer-front" data-depth="28">
                   <img
@@ -430,53 +428,29 @@ export default function App() {
               </div>
             </article>
 
-            <article className="showcase" id="mushaf">
+            <article className="showcase" id="systems">
               <div className="showcase-intro reveal">
                 <p className="work-index">03</p>
                 <div>
                   <div className="work-meta">
-                    <span className="pill">Native iPhone App</span>
-                    <span className="work-kind">SwiftUI</span>
+                    <span className="work-kind">Mobile & systems</span>
                   </div>
-                  <h3>Illuminated Mushaf — Native iPhone App</h3>
+                  <h3>Mobile & Systems</h3>
                   <p>
-                    Native SwiftUI Quran app with zero external packages, running live
-                    on iPhone. Time-of-day courtyard backdrops, animated gold and
-                    emerald calligraphy ink, a voice-reactive oil lamp, an interactive
-                    3-branch Quranic root tree, and a 3D page turn.
+                    A quieter look at the native app and the personal systems built
+                    alongside the website work.
                   </p>
                 </div>
               </div>
 
-              <div className="stage reveal">
-                <div
-                  className="stage-tabs"
-                  role="tablist"
-                  aria-label="Illuminated Mushaf screens"
-                >
-                  {MUSHAF_TABS.map((tab, index) => (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      role="tab"
-                      id={`mushaf-tab-${tab.id}`}
-                      aria-selected={mushafTab === index}
-                      aria-controls="mushaf-panel"
-                      className={mushafTab === index ? 'is-active' : undefined}
-                      onClick={() => selectMushafTab(index)}
-                    >
-                      {tab.label}
-                    </button>
-                  ))}
-                </div>
-
+              <div className="mushaf-card reveal" id="mushaf">
                 <div
                   className="stage-panel mushaf-stage"
                   id="mushaf-panel"
                   role="tabpanel"
                   aria-labelledby={`mushaf-tab-${activeMushaf.id}`}
                 >
-                  <PhoneFrame>
+                  <PhoneFrame compact>
                     {activeMushaf.id === 'showcase' ? (
                       <div className="phone-video">
                         <video
@@ -516,43 +490,39 @@ export default function App() {
                     )}
                   </PhoneFrame>
 
-                  <div className="stage-caption">
-                    <p>{activeMushaf.highlight}</p>
+                  <div className="mushaf-copy">
+                    <div className="work-meta">
+                      <span className="pill">Native iPhone App</span>
+                      <span className="work-kind">SwiftUI</span>
+                    </div>
+                    <h4>Illuminated Mushaf — Native iPhone App</h4>
+                    <p>
+                      Native SwiftUI Quran app with zero external packages, running live
+                      on iPhone. Time-of-day courtyards, living calligraphy ink, a
+                      voice-reactive lamp, a 3-branch root tree, and a 3D page turn.
+                    </p>
+                    <div
+                      className="stage-tabs mushaf-tabs"
+                      role="tablist"
+                      aria-label="Illuminated Mushaf screens"
+                    >
+                      {MUSHAF_TABS.map((tab, index) => (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          role="tab"
+                          id={`mushaf-tab-${tab.id}`}
+                          aria-selected={mushafTab === index}
+                          aria-controls="mushaf-panel"
+                          className={mushafTab === index ? 'is-active' : undefined}
+                          onClick={() => selectMushafTab(index)}
+                        >
+                          {tab.label}
+                        </button>
+                      ))}
+                    </div>
+                    <p className="mushaf-highlight">{activeMushaf.highlight}</p>
                   </div>
-                </div>
-              </div>
-
-              <ul className="meta-strip reveal">
-                <li>
-                  <span>01</span>
-                  <strong>SwiftUI, zero packages</strong>
-                  <p>Native iPhone build with no external packages, running live on device.</p>
-                </li>
-                <li>
-                  <span>02</span>
-                  <strong>Living sanctuary</strong>
-                  <p>Courtyard backdrops that follow the local time of day.</p>
-                </li>
-                <li>
-                  <span>03</span>
-                  <strong>Ink, voice, and roots</strong>
-                  <p>Gold and emerald calligraphy, a voice-reactive lamp, a 3-branch root tree, and a 3D page turn.</p>
-                </li>
-              </ul>
-            </article>
-
-            <article className="showcase" id="systems">
-              <div className="showcase-intro reveal">
-                <p className="work-index">04</p>
-                <div>
-                  <div className="work-meta">
-                    <span className="work-kind">Systems & native builds</span>
-                  </div>
-                  <h3>Systems & Native Builds</h3>
-                  <p>
-                    Personal tools and client setups, built to be used after the first
-                    session.
-                  </p>
                 </div>
               </div>
 

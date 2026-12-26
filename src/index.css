@@ -356,7 +356,7 @@ figure {
 }
 
 .hero-layer-back {
-  width: 48%;
+  width: 56%;
   aspect-ratio: 16 / 10;
   right: 0;
   top: 0;
@@ -373,26 +373,17 @@ figure {
   --rot: -6deg;
 }
 
-.hero-layer-phone {
-  width: 32%;
-  aspect-ratio: auto;
-  left: 0;
-  bottom: 6px;
-  z-index: 4;
-  overflow: visible;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  --rot: -7deg;
-}
-
 .hero-layer-front {
   position: relative;
-  width: 62%;
+  width: 68%;
   aspect-ratio: 16 / 10;
-  margin: 78px 0 0 34%;
+  margin: 86px 18% 0 0;
   z-index: 3;
-  --rot: 1.2deg;
+  --rot: -1.4deg;
+}
+
+.hero-layer img.preview-office {
+  object-position: center center;
 }
 
 .hero-showcase figcaption {
@@ -666,10 +657,10 @@ figure {
 }
 
 .phone-compact {
-  width: 100%;
+  width: min(100%, 208px);
   padding: 7px;
   border-radius: 28px;
-  box-shadow: 0 18px 36px rgba(17, 17, 17, 0.16);
+  box-shadow: 0 14px 28px rgba(17, 17, 17, 0.12);
 }
 
 .phone-screen {
@@ -718,15 +709,53 @@ figure {
   background: rgba(29, 78, 216, 0.42);
 }
 
+.phone-compact .phone-play {
+  font-size: 0.72rem;
+  padding: 0 10px;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.mushaf-card {
+  margin-top: 28px;
+  padding: 28px 0 8px;
+  border-top: 1px solid var(--line);
+}
+
 .mushaf-stage {
   display: grid;
   gap: 22px;
   justify-items: center;
 }
 
-.mushaf-stage .stage-caption {
-  width: 100%;
-  margin-top: 0;
+.mushaf-copy h4 {
+  margin: 12px 0 10px;
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+}
+
+.mushaf-copy p {
+  color: var(--ink-soft);
+  line-height: 1.65;
+  max-width: 38rem;
+}
+
+.mushaf-tabs {
+  margin-top: 18px;
+  margin-bottom: 12px;
+  gap: 6px 16px;
+}
+
+.mushaf-tabs button {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+}
+
+.mushaf-highlight {
+  margin-top: 0 !important;
+  font-size: 0.98rem !important;
 }
 
 .crossfade {
@@ -950,9 +979,9 @@ figure {
   }
 
   .mushaf-stage {
-    grid-template-columns: 292px 1fr;
+    grid-template-columns: 208px 1fr;
     align-items: center;
-    gap: 42px;
+    gap: 36px;
     justify-items: stretch;
   }
 
@@ -994,31 +1023,33 @@ figure {
   }
 
   .hero {
-    padding: 18px 0 24px;
+    padding: 22px 0 32px;
   }
 
   .hero-grid {
-    gap: 16px;
+    gap: 22px;
   }
 
   .hero-stack {
-    min-height: 228px;
-    padding-bottom: 8px;
+    min-height: 214px;
   }
 
   .hero-layer-back {
-    width: 52%;
+    width: 58%;
   }
 
-  .hero-layer-phone {
-    width: 32%;
-    left: 0;
+  .hero-layer-mid {
+    width: 50%;
     bottom: 0;
   }
 
   .hero-layer-front {
-    width: 66%;
-    margin: 36px 0 0 30%;
+    width: 70%;
+    margin: 34px 8% 10px 18%;
+  }
+
+  .mushaf-copy h4 {
+    max-width: none;
   }
 
   .hero-showcase figcaption {
@@ -1033,6 +1064,14 @@ figure {
   .stage-tabs button {
     letter-spacing: 0.1em;
     font-size: 0.7rem;
+  }
+
+  .mushaf-stage {
+    justify-items: start;
+  }
+
+  .mushaf-stage .phone {
+    margin-inline: 0;
   }
 
   .showcase-intro {
